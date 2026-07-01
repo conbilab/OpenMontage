@@ -73,10 +73,7 @@ demo-list:
 	@$(PYTHON) render_demo.py --list
 
 lint:
-	$(PYTHON) -m py_compile tools/base_tool.py
-	$(PYTHON) -m py_compile tools/tool_registry.py
-	$(PYTHON) -m py_compile tools/cost_tracker.py
-	$(PYTHON) -m py_compile tools/analysis/composition_validator.py
+	$(PYTHON) -c "import ast, pathlib; files = sorted(pathlib.Path('tools').rglob('*.py')); [ast.parse(f.read_text(encoding='utf-8'), str(f)) for f in files]; print(f'lint: syntax OK for {len(files)} files under tools/')"
 
 clean:
 	$(PYTHON) -c "import pathlib, shutil; [shutil.rmtree(p) for p in pathlib.Path('.').rglob('__pycache__')]; [p.unlink() for p in pathlib.Path('.').rglob('*.pyc')]"

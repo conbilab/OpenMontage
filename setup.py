@@ -13,5 +13,7 @@ setup(
         "python-dotenv>=1.0",
         "Pillow>=10.0",
         "requests>=2.31",
+        "google-auth>=2.0",
+        "numpy>=1.24",
     ],
 )

@@ -112,7 +112,7 @@ Works with **Claude Code, Cursor, Copilot, Windsurf, Codex** — any AI coding a
 
 - **Python 3.10+** — [python.org](https://www.python.org/downloads/)
 - **FFmpeg** — `brew install ffmpeg` / `sudo apt install ffmpeg` / [ffmpeg.org](https://ffmpeg.org/download.html)
-- **Node.js 18+** — [nodejs.org](https://nodejs.org/)
+- **Node.js 18+** (Node.js ≥ 22 required for the HyperFrames render runtime) — [nodejs.org](https://nodejs.org/)
 - **An AI coding assistant** — Claude Code, Cursor, Copilot, Windsurf, or Codex
 
 ### Install & Run
@@ -283,6 +283,7 @@ Each pipeline is a complete production workflow, from idea to finished video.
 | **Animated Explainer** | AI-generated explainer with research, narration, visuals, music | Educational content, tutorials, topic breakdowns |
 | **Animation** | Motion graphics, kinetic typography, animated sequences | Social media, product demos, abstract concepts |
 | **Avatar Spokesperson** | Avatar-driven presenter videos | Corporate comms, training, announcements |
+| **Character Animation** | Local rigged SVG cartoon characters, pose libraries, GSAP/HyperFrames acting | Reusable animated mascots, explainer characters |
 | **Cinematic** | Trailer, teaser, and mood-driven edits | Brand films, teasers, promotional content |
 | **Clip Factory** | Batch of ranked short-form clips from one long source | Repurposing long content for social media |
 | **Documentary Montage** | Thematic montage cut from a CLIP-indexed corpus of free stock footage and open archives (Pexels, Archive.org, NASA, Wikimedia, Unsplash) | Video essays, mood pieces, retrieval-first B-roll edits, real-footage videos without paid generation APIs |
@@ -313,7 +314,7 @@ Most "free AI video" stacks quietly mean "animate still images." OpenMontage can
 Edit your own talking-head footage. Generate a fully animated explainer from scratch. Cut a 2-hour podcast into a dozen social clips. Translate and dub your content into 10 languages. Build a cinematic brand teaser from stock footage and AI-generated scenes. **If a production team can make it, OpenMontage can orchestrate it.**
 
 - **12 production pipelines** — explainers, talking heads, screen demos, cinematic trailers, animations, podcasts, localization, documentary montages, and more
-- **52 production tools** — spanning video generation, image creation, text-to-speech, music, audio mixing, subtitles, enhancement, and analysis
+- **85 production tools** — spanning video generation, image creation, text-to-speech, music, audio mixing, subtitles, enhancement, and analysis
 - **400+ agent skills** — production skills, pipeline directors, creative techniques, quality checklists, and deep technology knowledge packs that teach the agent how to use every tool like an expert
 - **Reference-driven creation** — paste a video you like and the agent turns it into a grounded, differentiated production plan instead of forcing you to invent the perfect prompt from scratch
 - **Real-footage documentary creation without paid video models** — build actual edited videos from free/open motion footage and archival sources, not just Ken Burns over images
@@ -371,7 +372,7 @@ Final video output -- only if self-review passes
 
 ```
 OpenMontage/
-├── tools/              # 48 Python tools (the agent's hands)
+├── tools/              # 85 Python tools (the agent's hands)
 │   ├── video/          # 13 video gen tools + compose, stitch, trim
 │   ├── audio/          # 4 TTS providers + Suno/ElevenLabs music, mixing, enhancement
 │   ├── graphics/       # 9 image/graphics generation tools + diagrams, code snippets, math
@@ -387,7 +388,7 @@ OpenMontage/
 │   ├── core/           # Core tool skills
 │   └── meta/           # Reviewer, checkpoint protocol
 │
-├── schemas/            # 15 JSON Schemas (contract validation)
+├── schemas/            # 24 JSON Schemas (contract validation)
 ├── styles/             # Visual style playbooks (YAML)
 ├── remotion-composer/  # React/Remotion video composition engine
 ├── lib/                # Core infrastructure (config, checkpoints, pipeline loader)
@@ -651,6 +652,9 @@ For bugs, feature requests, and workflow discussions, use [GitHub Issues](https:
 ## Testing
 
 ```bash
+# One-time: install dev dependencies (pytest + pytest-asyncio)
+make install-dev
+
 # Run contract tests (no API keys needed)
 make test-contracts
 

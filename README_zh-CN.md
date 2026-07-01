@@ -111,7 +111,7 @@ OpenMontage 可以从 **YouTube 视频、Short、Reel、TikTok 或本地片段**
 
 - **Python 3.10+** — [python.org](https://www.python.org/downloads/)
 - **FFmpeg** — `brew install ffmpeg` / `sudo apt install ffmpeg` / [ffmpeg.org](https://ffmpeg.org/download.html)
-- **Node.js 18+** — [nodejs.org](https://nodejs.org/)
+- **Node.js 18+**（HyperFrames 渲染运行时需要 Node.js ≥ 22） — [nodejs.org](https://nodejs.org/)
 - **一款 AI 编程助手** — Claude Code、Cursor、Copilot、Windsurf 或 Codex
 
 ### 安装与运行
@@ -282,6 +282,7 @@ OpenMontage 会在提案阶段在 Remotion 和 HyperFrames 之间进行选择（
 | **动画解说 (Animated Explainer)** | 包含研究、旁白、视觉效果、音乐的 AI 生成解说 | 教育内容、教程、主题解析 |
 | **动画 (Animation)** | 动态图形、动态排版、动画序列 | 社交媒体、产品演示、抽象概念 |
 | **化身代言 (Avatar Spokesperson)** | 数字人驱动的演讲者视频 | 企业通讯、培训、公告 |
+| **角色动画 (Character Animation)** | 本地绑定的 SVG 卡通角色、姿势库、GSAP/HyperFrames 表演 | 可复用的动画吉祥物、解说角色 |
 | **电影级 (Cinematic)** | 预告片、前导片、基于情绪的剪辑 | 品牌宣传片、前导预告、促销内容 |
 | **片段工厂 (Clip Factory)** | 从单一长素材中批量生成经过排名的短视频片段 | 将长内容重制为社交媒体短片 |
 | **纪录片蒙太奇 (Documentary Montage)** | 从通过 CLIP 索引的免费影像库和开放档案（Pexels、Archive.org、NASA、Wikimedia、Unsplash）中剪辑出的主题蒙太奇 | 视频随笔、情绪化短片、检索优先的空镜头剪辑、无付费视频生成 API 的真实素材视频 |
@@ -312,7 +313,7 @@ OpenMontage 会在提案阶段在 Remotion 和 HyperFrames 之间进行选择（
 剪辑您自己的口播素材。从零开始生成一个完全动画化的解说。将长达 2 小时的播客剪辑成十几个社交短片。将您的内容翻译并配音成 10 种语言。用库存影像和 AI 生成的场景构建电影级品牌预告片。**只要制作团队能做出来的东西，OpenMontage 就能编排它。**
 
 - **12 条生产流水线** — 涵盖解说、口播、屏幕演示、电影预告、动画、播客、本地化和纪录片蒙太奇等
-- **52 种生产工具** — 涵盖视频生成、图像创建、文本转语音、音乐、音频混合、字幕、画面增强和分析
+- **85 种生产工具** — 涵盖视频生成、图像创建、文本转语音、音乐、音频混合、字幕、画面增强和分析
 - **400 多项智能体技能** — 制作技能、流水线导演、创意技巧、质量检查表以及深厚的技术知识包，教导智能体如何像专家一样使用每一种工具
 - **参考驱动的创作** — 粘贴您喜欢的视频，智能体会将其转换为脚踏实地的、差异化的制作计划，无需您绞尽脑汁去编撰完美的提示词
 - **无需付费视频模型的真实纪录片创作** — 从免费/开源的动态影像和档案材料中制作真正剪辑过的视频，而不仅仅是在图片上加推拉镜头
@@ -370,7 +371,7 @@ OpenMontage 采用 **智能体优先 (agent-first) 的架构**。这里没有代
 
 ```
 OpenMontage/
-├── tools/              # 48 个 Python 工具（智能体的“手”）
+├── tools/              # 85 个 Python 工具（智能体的“手”）
 │   ├── video/          # 13 个视频生成工具 + 合成、拼接、裁剪
 │   ├── audio/          # 4 个 TTS 提供商 + Suno/ElevenLabs 音乐、混合、增强
 │   ├── graphics/       # 9 个图像/图形生成工具 + 图表、代码片段、数学动画
@@ -386,7 +387,7 @@ OpenMontage/
 │   ├── core/           # 核心工具技能
 │   └── meta/           # 审阅者、检查点协议
 │
-├── schemas/            # 15 个 JSON Schemas（契约验证）
+├── schemas/            # 24 个 JSON Schemas（契约验证）
 ├── styles/             # 视觉风格指导（YAML）
 ├── remotion-composer/  # React/Remotion 视频合成引擎
 ├── lib/                # 核心基础设施（配置、检查点、流水线加载器）
@@ -650,6 +651,9 @@ OpenMontage 被设计为高度可扩展的。最常见的两种贡献是：
 ## 测试
 
 ```bash
+# 一次性：安装开发依赖（pytest + pytest-asyncio）
+make install-dev
+
 # 运行契约测试（无需 API 密钥）
 make test-contracts
 
